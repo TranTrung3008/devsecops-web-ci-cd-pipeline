@@ -91,10 +91,10 @@ jobs:
           name: trivy-sca-report
           path: trivy-sca-results.sarif
   # ====================================================================
-  # CỔNG 5: DYNAMIC APPLICATION SECURITY TESTING - DAST (OWASP ZAP)
+  # CỔNG 4: DYNAMIC APPLICATION SECURITY TESTING - DAST (OWASP ZAP)
   # ====================================================================
   dast-scan:
-    name: 🌐 Cổng 5 - DAST Web Scan (OWASP ZAP)
+    name: 🌐 Cổng 4 - DAST Web Scan (OWASP ZAP)
     runs-on: ubuntu-latest
     needs: sca-scan
 
