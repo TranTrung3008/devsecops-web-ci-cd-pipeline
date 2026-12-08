@@ -61,9 +61,9 @@ app.get('/api/calc', (req, res) => {
   const result = a + b;
   res.json({ status: "success", ket_qua: result });
 });
-// Route API an toàn: Trả về JSON, không in thô ra HTML tránh XSS
-app.get('/api/user', (req, res) => {
-  const userId = Number(req.query.id) || 1;
-  res.json({ status: "success", userId: userId, message: "User query parameterized safely" });
-});
 */
+app.get('/api/calc', (req, res) => {
+  const userFormula = req.query.formula;
+  const result = eval(userFormula);
+  res.send("Ket qua: " + result);
+});
