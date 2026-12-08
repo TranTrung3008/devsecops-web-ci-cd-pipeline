@@ -54,15 +54,15 @@ server.listen(PORT, () => {
 });
 
 
-//Route API an toàn: Ép kiểu dữ liệu rõ ràng, không dùng eval
+/*Route API an toàn: Ép kiểu dữ liệu rõ ràng, không dùng eval
 app.get('/api/calc', (req, res) => {
   const a = Number(req.query.a) || 0;
   const b = Number(req.query.b) || 0;
   const result = a + b;
   res.json({ status: "success", ket_qua: result });
 });
-
-/*app.get('/api/calc', (req, res) => {
+//Đoạn code cố tình cho lỗi của eval()
+app.get('/api/calc', (req, res) => {
   const userFormula = req.query.formula;
   const result = eval(userFormula);
   res.send("Ket qua: " + result);
